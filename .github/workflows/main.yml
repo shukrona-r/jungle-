@@ -1,0 +1,20 @@
+name: Mening birinchi testim
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  ishga-tushirish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodni olish
+        uses: actions/checkout@v4
+
+      - name: Python o'rnatish
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Kodni yurgizish
+        run: python main.py
