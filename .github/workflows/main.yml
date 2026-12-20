@@ -16,5 +16,8 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Kutubxonalarni o'rnatish
+        run: pip install pygame
+
       - name: Kodni yurgizish
         run: python main.py
