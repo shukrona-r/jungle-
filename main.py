@@ -1,3 +1,4 @@
+import asyncio
 import math
 import random
 import sys
@@ -436,13 +437,13 @@ def draw(g):
         screen.blit(img, img.get_rect(center=(W // 2, H // 2 + 25)))
 
 
-def main():
+async def main():
     game = new_game()
     while True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
-                sys.exit()
+                return
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_r and game["state"] != "play":
                     game = new_game()
@@ -459,7 +460,8 @@ def main():
         draw(game)
         pygame.display.flip()
         clock.tick(60)
+        await asyncio.sleep(0)
 
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
