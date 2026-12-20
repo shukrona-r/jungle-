@@ -34,11 +34,6 @@ jobs:
       - name: Build the browser version
         run: python -m pygbag --build .
 
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-
       - name: Upload browser game
         uses: actions/upload-pages-artifact@v3
         with:
